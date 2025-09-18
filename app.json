@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "money",
+    "slug": "money",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "bundleIdentifier": "com.justin.money",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.justin.money",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9496a26d-4f6e-4213-9e14-4c451e262c7a"
+      }
+    },
+    "owner": "eend"
+  }
+}

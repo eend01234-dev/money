@@ -1,27 +1,39 @@
-﻿// App.js (연결 테스트용 - 아주 간단)
-import React, { useEffect, useState } from 'react';
-import { SafeAreaView, Text } from 'react-native';
-import { supabase } from './lib/supabase';
+﻿// App.js
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import LoginScreen from './screens/LoginScreen';
+import SchoolSelectScreen from './screens/SchoolSelectScreen';
+import HomeScreen from './screens/HomeScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
-  const [msg, setMsg] = useState('Supabase 연결 테스트 중...');
-
-  useEffect(() => {
-    (async () => {
-      try {
-        // orgs 테이블에서 1건만 읽어보기 (테이블 없으면 에러가 나도 연결은 된 것!)
-        const { data, error } = await supabase.from('orgs').select('id').limit(1);
-        if (error) throw error;
-        setMsg('✅ Supabase 연결 OK! (orgs 조회 성공)');
-      } catch (e) {
-        setMsg('🔴 연결은 시도됨, 응답: ' + e.message);
-      }
-    })();
-  }, []);
-
   return (
-    <SafeAreaView style={{ flex:1, alignItems:'center', justifyContent:'center' }}>
-      <Text style={{ fontSize:16 }}>{msg}</Text>
-    </SafeAreaView>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Login">
+        {/* 로그인 화면 */}
+        <Stack.Screen
+          name="Login"
+          component={LoginScreen}
+          options={{ headerShown: false }}
+        />
+
+        {/* 학교 선택 화면 */}
+        <Stack.Screen
+          name="SchoolSelect"
+          component={SchoolSelectScreen}
+          options={{ title: '학교 선택' }}
+        />
+
+        {/* 홈 화면 */}
+        <Stack.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{ title: '홈' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }

@@ -1,35 +1,46 @@
 {
   "expo": {
-    "name": "money",
+    "name": "Money",
     "slug": "money",
+    "scheme": "money",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "bundleIdentifier": "com.justin.money",
-      "supportsTablet": false
+      "bundleIdentifier": "com.yourname.money",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.justin.money",
+      "package": "com.yourname.money",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       }
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "updates": {
+      "url": "https://u.expo.dev"
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
     "extra": {
       "eas": {
         "projectId": "9496a26d-4f6e-4213-9e14-4c451e262c7a"
       }
     },
-    "owner": "eend"
+    "owner": "eend",
+    "plugins": [
+      "expo-build-properties",
+      "expo-web-browser"
+    ]
   }
 }
